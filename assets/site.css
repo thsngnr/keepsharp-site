@@ -111,6 +111,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .phone { margin: 0; position: relative; z-index: 2; width: min(78%, 330px); border-radius: 13% / 6%; border: 10px solid #0e2442; overflow: hidden; background: #0e2442; box-shadow: 0 40px 80px -30px rgba(2, 49, 99, .55); }
 .phone + .board { position: absolute; z-index: 1; width: 62%; inset-inline-end: -6%; bottom: 4%; transform: rotate(8deg); }
 
+/* ---------- screenshots ---------- */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 48px); margin-bottom: clamp(36px, 5vw, 64px); }
+.gallery figure { margin: 0; display: grid; justify-items: center; gap: 16px; }
+.gallery .phone { width: min(100%, 290px); box-shadow: 0 30px 60px -30px rgba(2, 49, 99, .45); }
+.gallery figcaption { font-weight: 700; font-size: 1.15rem; }
+
 /* ---------- sections ---------- */
 section { padding-block: clamp(56px, 8vw, 112px); }
 .sec-head { max-width: 46rem; margin-bottom: clamp(28px, 4vw, 48px); }
@@ -213,6 +219,8 @@ section { padding-block: clamp(56px, 8vw, 112px); }
   .board { width: min(78%, 320px); }
   .phone { width: min(72%, 300px); }
   .cats, .feat-grid, .family-in, .price-in { grid-template-columns: 1fr; }
+  .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; margin-inline: calc(-1 * clamp(20px, 5vw, 40px)); padding: 4px clamp(20px, 5vw, 40px) 24px; }
+  .gallery figure { flex: 0 0 68%; scroll-snap-align: center; }
   .cat { padding: 24px 20px; }
   .feat { padding: 24px 22px; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; }
   .feat > .ico { grid-row: span 2; margin-bottom: 0; width: 52px; height: 52px; }

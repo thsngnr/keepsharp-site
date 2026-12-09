@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://keepsharp.app"
 EMAIL = "support@keepsharp.app"
-CSS_VERSION = "3"
+CSS_VERSION = "4"
 
 # Same order and names as the app's language picker.
 LANGS = [
@@ -238,13 +238,33 @@ def board(t):
     return f'<div class="board" aria-hidden="true">{cells}</div>'
 
 
+def shots_lang(t):
+    for lang in (t.lang, "en"):
+        if (ROOT / "assets" / "screens" / lang / "home.webp").exists():
+            return lang
+    return None
+
+
+def gallery(t):
+    lang = shots_lang(t)
+    if not lang:
+        return ""
+    items = [("cardmatch", "Card Match"), ("progress", "Your Progress"), ("wordrecall", "Word Recall")]
+    figs = "".join(
+        f'<figure><div class="phone"><img src="/assets/screens/{lang}/{f}.webp" width="660" height="1434" '
+        f'alt="{e(t.app(k))}" loading="lazy"></div><figcaption>{e(t.app(k))}</figcaption></figure>'
+        for f, k in items
+    )
+    return f'<div class="gallery">{figs}</div>'
+
+
 def hero_visual(t):
     shots = ROOT / "assets" / "screens"
     for lang in (t.lang, "en"):
         f = shots / lang / "home.webp"
         if f.exists():
             return (f'<figure class="phone"><img src="/assets/screens/{lang}/home.webp" width="660" height="1434" '
-                    f'alt="" loading="eager" fetchpriority="high"></figure>{board(t)}')
+                    f'alt="{e(t.app("Today"))}" loading="eager" fetchpriority="high"></figure>{board(t)}')
     return board(t)
 
 
@@ -312,6 +332,7 @@ def home(t):
   <section class="features" aria-labelledby="feat-h">
     <div class="wrap">
       <div class="sec-head"><h2 id="feat-h">{e(t('feat_title'))}</h2></div>
+      {gallery(t)}
       <ul class="feat-grid">{feats}</ul>
     </div>
   </section>
