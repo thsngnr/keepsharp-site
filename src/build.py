@@ -543,7 +543,7 @@ def game_page(t, name):
     }
     ld = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     steps = "".join(f"<li>{e(step)}</li>" for step in g["how"])
-    price = fill(ui["price_free"] if name in FREE_GAMES else ui["price_full"])
+    price = fill(ui["price_free"] if name in FREE_GAMES else ui["price_full"]).replace("?.", "?")
     more = "".join(
         f'<li><a href="{url(t.lang, game_page_path(o))}">{e(t.app(o))}</a></li>'
         for o in t.games(siblings) if o != name

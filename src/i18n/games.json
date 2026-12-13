@@ -1,7 +1,7 @@
 {
   "_ui": {
     "en": {
-      "eyebrow": "{cat} game for iPhone and iPad",
+      "eyebrow": "{cat} · iPhone and iPad",
       "title": "{name}: {summary} · KeepSharp",
       "meta": "{summary} {how} One of {n} short games in KeepSharp for iPhone and iPad.",
       "crumb_games": "Games",
@@ -13,11 +13,11 @@
       "price_title": "Price",
       "price_free": "{name} is one of the four free games in KeepSharp. The other games come with KeepSharp Full.",
       "price_full": "{name} comes with KeepSharp Full, together with every other game. Four games are free to play: {free}.",
-      "more_title": "More {cat} games",
+      "more_title": "More in {cat}",
       "all_games": "See all {n} games"
     },
     "tr": {
-      "eyebrow": "iPhone ve iPad için {cat} oyunu",
+      "eyebrow": "{cat} · iPhone ve iPad",
       "title": "{name}: {summary} · KeepSharp",
       "meta": "{summary} {how} iPhone ve iPad için KeepSharp'taki {n} kısa oyundan biri.",
       "crumb_games": "Oyunlar",
@@ -29,7 +29,7 @@
       "price_title": "Ücret",
       "price_free": "{name}, KeepSharp'taki dört ücretsiz oyundan biri. Diğer oyunlar KeepSharp Full ile gelir.",
       "price_full": "{name}, diğer bütün oyunlarla birlikte KeepSharp Full ile gelir. Dört oyun ücretsiz oynanır: {free}.",
-      "more_title": "Diğer {cat} oyunları",
+      "more_title": "{cat} bölümündeki diğer oyunlar",
       "all_games": "{n} oyunun hepsini gör"
     }
   },
