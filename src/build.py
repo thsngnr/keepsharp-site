@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://keepsharp.app"
 EMAIL = "support@keepsharp.app"
-CSS_VERSION = "6"
+CSS_VERSION = "7"
 
 # Same order and names as the app's language picker.
 LANGS = [
@@ -506,6 +506,12 @@ def game_category(name):
     raise KeyError(name)
 
 
+def webp_size(head):
+    """Width and height of a lossy (VP8) WebP from its first bytes."""
+    assert head[12:16] == b"VP8 ", "expected a lossy WebP"
+    return int.from_bytes(head[26:28], "little") & 0x3FFF, int.from_bytes(head[28:30], "little") & 0x3FFF
+
+
 def game_page(t, name):
     g = GAMES[name][t.lang]
     ui = GAME_UI[t.lang]
@@ -534,6 +540,8 @@ def game_page(t, name):
             {"@type": "WebPage", "@id": page_url, "url": page_url, "name": title, "description": description,
              "inLanguage": t.lang, "isPartOf": {"@id": f"{SITE}/#website"},
              "about": {"@type": "Game", "name": title_name, "description": summary},
+             **({"primaryImageOfPage": f"{SITE}/assets/games/{GAMES[name]['slug']}.webp"}
+                if (ROOT / "assets" / "games" / f"{GAMES[name]['slug']}.webp").exists() else {}),
              "breadcrumb": {"@id": f"{page_url}#crumbs"}},
             {"@type": "BreadcrumbList", "@id": f"{page_url}#crumbs", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "KeepSharp", "item": f"{SITE}{url(t.lang)}"},
@@ -545,6 +553,14 @@ def game_page(t, name):
     ld = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     steps = "".join(f"<li>{e(step)}</li>" for step in g["how"])
     price = fill(ui["price_free"] if name in FREE_GAMES else ui["price_full"]).replace("?.", "?").replace("?。", "?").replace("？。", "？").replace("؟.", "؟")
+    # One English screenshot per game, used in every language.
+    shot_file = ROOT / "assets" / "games" / f"{GAMES[name]['slug']}.webp"
+    shot = ""
+    if shot_file.exists():
+        with open(shot_file, "rb") as fh:
+            sw, sh = webp_size(fh.read(64))
+        shot = (f'<figure class="game-shot"><div class="phone"><img src="/assets/games/{shot_file.name}" '
+                f'width="{sw}" height="{sh}" alt="{e(title_name)}: {e(summary)}"></div></figure>')
     more = "".join(
         f'<li><a href="{url(t.lang, game_page_path(o))}">{e(t.app(o))}</a></li>'
         for o in t.games(siblings) if o != name
@@ -562,6 +578,7 @@ def game_page(t, name):
       <h1>{e(title_name)}</h1>
       <p class="lead">{e(summary)}</p>
     </header>
+    {shot}
     <h2>{e(ui['how_title'])}</h2>
     <ol class="steps">{steps}</ol>
     <h2>{e(ui['tip_title'])}</h2>
@@ -602,19 +619,21 @@ def main():
             for name in t.games(GAMES):
                 write(base / game_page_path(name) / "index.html", game_page(t, name))
     write(ROOT / "404.html", not_found(T("en")))
-    pages = [(p, ALL_LANGS) for p in ("", "support", "privacy")]
+    pages = [(p, ALL_LANGS, "") for p in ("", "support", "privacy")]
     for name in GAMES:
-        pages.append((game_page_path(name), [c for c in GAME_LANGS if name in T(c).games([name])]))
+        shot = ROOT / "assets" / "games" / f"{GAMES[name]['slug']}.webp"
+        image = f"<image:image><image:loc>{SITE}/assets/games/{shot.name}</image:loc></image:image>" if shot.exists() else ""
+        pages.append((game_page_path(name), [c for c in GAME_LANGS if name in T(c).games([name])], image))
     urls = []
-    for page, langs in pages:
+    for page, langs, image in pages:
         alts = "".join(
             f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{url(c, page)}"/>' for c in langs
         ) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{url("en", page)}"/>'
         for code in langs:
-            urls.append(f"<url><loc>{SITE}{url(code, page)}</loc>{alts}</url>")
+            urls.append(f"<url><loc>{SITE}{url(code, page)}</loc>{alts}{image}</url>")
     write(ROOT / "sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-          'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
+          'xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(urls) + "\n</urlset>\n")
     write(ROOT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     print(f"Built {len(LANGS)} languages × 3 pages, {len(GAMES)} game pages in {len(GAME_LANGS)} languages, "
           f"{len(urls)} URLs in the sitemap")

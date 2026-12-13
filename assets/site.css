@@ -254,3 +254,6 @@ section { padding-block: clamp(56px, 8vw, 112px); }
   .brand span { display: none; }
   .lang-list { grid-template-columns: 1fr; }
 }
+.game-shot { margin: clamp(24px, 4vw, 40px) 0 8px; display: grid; justify-items: center; }
+.game-shot .phone { width: min(72%, 280px); box-shadow: 0 30px 60px -30px rgba(2, 49, 99, .45); }
+.game-shot img { display: block; width: 100%; height: auto; }
