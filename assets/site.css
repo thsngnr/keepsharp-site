@@ -191,6 +191,24 @@ section { padding-block: clamp(56px, 8vw, 112px); }
 .nf .board { width: 200px; }
 .btn { display: inline-flex; align-items: center; min-height: 60px; padding-inline: 26px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
 
+/* ---------- game pages ---------- */
+.cat li a { text-decoration: none; }
+.cat li a:hover { text-decoration: underline; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 24px; color: var(--muted); font-size: 1.05rem; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.game-head { border-radius: var(--radius-l); padding: clamp(26px, 4vw, 40px); }
+.game-head .eyebrow { background: var(--surface); }
+.game-head h1 { margin-bottom: 14px; }
+.steps { display: grid; gap: 12px; padding-inline-start: 1.4em; list-style: decimal; }
+.steps li { padding-inline-start: 4px; }
+.steps li::marker { font-weight: 800; }
+.store-row { margin-top: 22px; }
+.game .more { margin-top: 48px; }
+.game .more h2 { margin-top: 0; }
+.game .more ul { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.game .more li a { display: inline-flex; align-items: center; min-height: 28px; }
+.game .more > p a { font-weight: 700; }
+
 /* ---------- footer ---------- */
 .foot { background: var(--bg-2); padding-block: 56px 40px; font-size: 1.1rem; }
 .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }

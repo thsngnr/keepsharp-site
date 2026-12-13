@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://keepsharp.app"
 EMAIL = "support@keepsharp.app"
-CSS_VERSION = "5"
+CSS_VERSION = "6"
 
 # Same order and names as the app's language picker.
 LANGS = [
@@ -57,6 +57,12 @@ CATEGORIES = [
 ]
 
 APP = json.loads((SRC / "i18n" / "app.json").read_text())
+# One page per game, for the languages listed here (games.json holds their text).
+GAMES = json.loads((SRC / "i18n" / "games.json").read_text())
+GAME_UI = GAMES.pop("_ui")
+GAMES.pop("_note")
+GAME_LANGS = ["en", "tr"]
+ALL_LANGS = [c for c, _ in LANGS]
 SITE_TEXT = {code: json.loads((SRC / "i18n" / "site" / f"{code}.json").read_text()) for code, _ in LANGS}
 
 e = html.escape
@@ -124,7 +130,12 @@ def icon(name):
 
 
 # ---------- page parts ----------
-LANG_REDIRECT = """<script>
+def lang_redirect(langs):
+    """On English pages, send visitors to their own language, if this page exists in it."""
+    return LANG_REDIRECT_JS % json.dumps(langs)
+
+
+LANG_REDIRECT_JS = """<script>
 (function(){try{
 var L=%s,s=localStorage.getItem('ks-lang');
 function pick(t){t=(t||'').toLowerCase();if(!t)return null;
@@ -134,7 +145,7 @@ var p=t.split('-')[0];for(var i=0;i<L.length;i++){if(L[i].toLowerCase()==p)retur
 var w=s;if(!w){var a=navigator.languages||[navigator.language];for(var j=0;j<a.length&&!w;j++)w=pick(a[j]);}
 if(w&&w!='en'&&L.indexOf(w)>-1)location.replace('/'+w+location.pathname+location.hash);
 }catch(e){}})();
-</script>""" % json.dumps([c for c, _ in LANGS])
+</script>"""
 
 REMEMBER_LANG = """<script>
 document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-lang]');
@@ -161,11 +172,12 @@ def structured_data(t, description):
     return f'\n<script type="application/ld+json">{text}</script>'
 
 
-def head(t, page, title, description, noindex=False, extra=""):
+def head(t, page, title, description, noindex=False, extra="", langs=ALL_LANGS, redirect=True):
+    """langs: the languages this page exists in (hreflang alternates and the English redirect)."""
     alts = "\n".join(
-        f'<link rel="alternate" hreflang="{c}" href="{SITE}{url(c, page)}">' for c, _ in LANGS
+        f'<link rel="alternate" hreflang="{c}" href="{SITE}{url(c, page)}">' for c in langs
     ) + f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{url("en", page)}">'
-    redirect = LANG_REDIRECT if t.lang == "en" else ""
+    redirect = lang_redirect(langs) if t.lang == "en" and redirect else ""
     robots = '\n<meta name="robots" content="noindex">' if noindex else ""
     return f"""<!DOCTYPE html>
 <html lang="{t.lang}" dir="{'rtl' if t.lang in RTL else 'ltr'}">
@@ -197,10 +209,10 @@ def head(t, page, title, description, noindex=False, extra=""):
 </head>"""
 
 
-def lang_menu(t, page):
+def lang_menu(t, page, langs=ALL_LANGS):
     current = dict(LANGS)[t.lang]
     items = "".join(
-        f'<li><a href="{url(c, page)}" hreflang="{c}" lang="{c}" data-lang="{c}"'
+        f'<li><a href="{url(c, page if c in langs else "")}" hreflang="{c}" lang="{c}" data-lang="{c}"'
         f'{" aria-current=\"true\"" if c == t.lang else ""}>{e(n)}</a></li>'
         for c, n in LANGS
     )
@@ -210,7 +222,7 @@ def lang_menu(t, page):
 </details>"""
 
 
-def header(t, page):
+def header(t, page, langs=ALL_LANGS):
     games_link = f'<a href="{url(t.lang)}#games">{e(t.app("Games"))}</a>'
     return f"""<a class="skip" href="#main">{e(t('skip'))}</a>
 <header class="top">
@@ -222,14 +234,15 @@ def header(t, page):
       {games_link}
       <a href="{url(t.lang, 'support')}"{' aria-current="page"' if page == 'support' else ''}>{e(t('support'))}</a>
     </nav>
-    {lang_menu(t, page)}
+    {lang_menu(t, page, langs)}
   </div>
 </header>"""
 
 
-def footer(t, page):
-    langs = "".join(
-        f'<li><a href="{url(c, page)}" hreflang="{c}" lang="{c}" data-lang="{c}">{e(n)}</a></li>' for c, n in LANGS
+def footer(t, page, langs=ALL_LANGS):
+    links = "".join(
+        f'<li><a href="{url(c, page if c in langs else "")}" hreflang="{c}" lang="{c}" data-lang="{c}">{e(n)}</a></li>'
+        for c, n in LANGS
     )
     return f"""<footer class="foot">
   <div class="wrap">
@@ -247,7 +260,7 @@ def footer(t, page):
     </div>
     <nav class="foot-langs" aria-label="{e(t.app('Language'))}">
       <h2>{e(t.app('Language'))}</h2>
-      <ul>{langs}</ul>
+      <ul>{links}</ul>
     </nav>
     <p class="copy">© 2026 KeepSharp</p>
   </div>
@@ -307,7 +320,7 @@ def home(t):
     for key, color, games in CATEGORIES:
         games = t.games(games)
         chips = "".join(
-            f'<li>{e(t.app(g))}{free_tag if g in FREE_GAMES else ""}</li>'
+            f'<li>{game_link(t, g)}{free_tag if g in FREE_GAMES else ""}</li>'
             for g in games
         )
         cats.append(f"""<article class="cat cat-{color}">
@@ -462,7 +475,7 @@ def support(t):
 
 
 def not_found(t):
-    return f"""{head(t, '', 'KeepSharp', t('nf_title'), noindex=True)}
+    return f"""{head(t, '', 'KeepSharp', t('nf_title'), noindex=True, redirect=False)}
 <body>
 {header(t, '')}
 <main id="main" class="doc">
@@ -472,7 +485,100 @@ def not_found(t):
     <p><a class="btn" href="/">{e(t('nf_home'))}</a></p>
   </div>
 </main>
-{footer(t, '')}""".replace(LANG_REDIRECT, "")
+{footer(t, '')}"""
+
+
+def game_page_path(name):
+    return f"games/{GAMES[name]['slug']}"
+
+
+def game_link(t, name):
+    """A game's name on the home page: a link where the game has its own page in this language."""
+    if t.lang in GAME_LANGS:
+        return f'<a href="{url(t.lang, game_page_path(name))}">{e(t.app(name))}</a>'
+    return e(t.app(name))
+
+
+def game_category(name):
+    for key, color, games in CATEGORIES:
+        if name in games:
+            return key, color, games
+    raise KeyError(name)
+
+
+def game_page(t, name):
+    g = GAMES[name][t.lang]
+    ui = GAME_UI[t.lang]
+    cat, color, siblings = game_category(name)
+    n = t.game_count
+    page = game_page_path(name)
+    title_name = t.app(name)
+    summary = g["summary"]
+
+    def fill(text, **kw):
+        values = {"name": title_name, "cat": t.app(cat), "n": n, "summary": summary.rstrip("."),
+                  "timed": t.app("Timed mode"), "settings": t.app("Settings"),
+                  "free": ", ".join(t.app(f) for f in FREE_GAMES)}
+        values.update(kw)
+        for k, v in values.items():
+            text = text.replace("{" + k + "}", str(v))
+        return text
+
+    title = fill(ui["title"])
+    description = fill(ui["meta"], summary=summary, how=g["how"][0])
+    page_url = f"{SITE}{url(t.lang, page)}"
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "@id": page_url, "url": page_url, "name": title, "description": description,
+             "inLanguage": t.lang, "isPartOf": {"@id": f"{SITE}/#website"},
+             "about": {"@type": "Game", "name": title_name, "description": summary},
+             "breadcrumb": {"@id": f"{page_url}#crumbs"}},
+            {"@type": "BreadcrumbList", "@id": f"{page_url}#crumbs", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "KeepSharp", "item": f"{SITE}{url(t.lang)}"},
+                {"@type": "ListItem", "position": 2, "name": ui["crumb_games"], "item": f"{SITE}{url(t.lang)}#games"},
+                {"@type": "ListItem", "position": 3, "name": title_name, "item": page_url},
+            ]},
+        ],
+    }
+    ld = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    steps = "".join(f"<li>{e(step)}</li>" for step in g["how"])
+    price = fill(ui["price_free"] if name in FREE_GAMES else ui["price_full"])
+    more = "".join(
+        f'<li><a href="{url(t.lang, game_page_path(o))}">{e(t.app(o))}</a></li>'
+        for o in t.games(siblings) if o != name
+    )
+    return f"""{head(t, page, title, description, extra=f'\n<script type="application/ld+json">{ld}</script>', langs=GAME_LANGS)}
+<body>
+{header(t, page, GAME_LANGS)}
+<main id="main" class="doc game">
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="{e(ui['crumb_games'])}">
+      <a href="{url(t.lang)}">KeepSharp</a><span aria-hidden="true">›</span><a href="{url(t.lang)}#games">{e(ui['crumb_games'])}</a><span aria-hidden="true">›</span><span aria-current="page">{e(title_name)}</span>
+    </nav>
+    <header class="game-head cat-{color}">
+      <p class="eyebrow">{e(fill(ui['eyebrow']))}</p>
+      <h1>{e(title_name)}</h1>
+      <p class="lead">{e(summary)}</p>
+    </header>
+    <h2>{e(ui['how_title'])}</h2>
+    <ol class="steps">{steps}</ol>
+    <h2>{e(ui['tip_title'])}</h2>
+    <p class="callout">{icon('check')}<span>{e(g['tip'])}</span></p>
+    <h2>{e(ui['levels_title'])}</h2>
+    <p>{e(ui['levels_body'])}</p>
+    <p>{e(fill(ui['pace_body']))}</p>
+    <h2>{e(ui['price_title'])}</h2>
+    <p>{e(price)}</p>
+    <p class="store-row"><span class="store-soon">{icon('apple_soon')}<span>{e(t('soon'))}</span></span></p>
+    <section class="more cat cat-{color}" aria-labelledby="more-h">
+      <h2 id="more-h">{e(fill(ui['more_title']))}</h2>
+      <ul>{more}</ul>
+      <p><a href="{url(t.lang)}#games">{e(fill(ui['all_games']))}</a></p>
+    </section>
+  </div>
+</main>
+{footer(t, page, GAME_LANGS)}"""
 
 
 def write(path, text):
@@ -489,19 +595,28 @@ def main():
         write(base / "index.html", home(t))
         write(base / "privacy" / "index.html", privacy(t))
         write(base / "support" / "index.html", support(t))
+        if code in GAME_LANGS:
+            if (base / "games").exists():
+                shutil.rmtree(base / "games")
+            for name in t.games(GAMES):
+                write(base / game_page_path(name) / "index.html", game_page(t, name))
     write(ROOT / "404.html", not_found(T("en")))
+    pages = [(p, ALL_LANGS) for p in ("", "support", "privacy")]
+    for name in GAMES:
+        pages.append((game_page_path(name), [c for c in GAME_LANGS if name in T(c).games([name])]))
     urls = []
-    for page in ("", "support", "privacy"):
-        for code, _ in LANGS:
-            alts = "".join(
-                f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{url(c, page)}"/>' for c, _ in LANGS
-            )
+    for page, langs in pages:
+        alts = "".join(
+            f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{url(c, page)}"/>' for c in langs
+        ) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{url("en", page)}"/>'
+        for code in langs:
             urls.append(f"<url><loc>{SITE}{url(code, page)}</loc>{alts}</url>")
     write(ROOT / "sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
     write(ROOT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-    print(f"Built {len(LANGS)} languages × 3 pages")
+    print(f"Built {len(LANGS)} languages × 3 pages, {len(GAMES)} game pages in {', '.join(GAME_LANGS)}, "
+          f"{len(urls)} URLs in the sitemap")
 
 
 if __name__ == "__main__":

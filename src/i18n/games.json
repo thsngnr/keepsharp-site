@@ -1,0 +1,427 @@
+{
+  "_ui": {
+    "en": {
+      "eyebrow": "{cat} game for iPhone and iPad",
+      "title": "{name}: {summary} · KeepSharp",
+      "meta": "{summary} {how} One of {n} short games in KeepSharp for iPhone and iPad.",
+      "crumb_games": "Games",
+      "how_title": "How to play",
+      "tip_title": "A tip",
+      "levels_title": "Levels",
+      "levels_body": "Every game has 5 levels. After a strong round you move up a level. You only move down after two weak rounds in a row, so one off day never costs you a level.",
+      "pace_body": "There's no clock unless you turn on {timed} in {settings}.",
+      "price_title": "Price",
+      "price_free": "{name} is one of the four free games in KeepSharp. The other games come with KeepSharp Full.",
+      "price_full": "{name} comes with KeepSharp Full, together with every other game. Four games are free to play: {free}.",
+      "more_title": "More {cat} games",
+      "all_games": "See all {n} games"
+    },
+    "tr": {
+      "eyebrow": "iPhone ve iPad için {cat} oyunu",
+      "title": "{name}: {summary} · KeepSharp",
+      "meta": "{summary} {how} iPhone ve iPad için KeepSharp'taki {n} kısa oyundan biri.",
+      "crumb_games": "Oyunlar",
+      "how_title": "Nasıl oynanır",
+      "tip_title": "Bir ipucu",
+      "levels_title": "Seviyeler",
+      "levels_body": "Her oyunun 5 seviyesi var. İyi geçen bir turdan sonra bir seviye yükselirsin. Seviyen yalnızca üst üste iki zayıf turdan sonra düşer, yani tek bir kötü gün sana seviye kaybettirmez.",
+      "pace_body": "Ayarlar'dan Süreli mod'u açmadığın sürece süre tutulmaz.",
+      "price_title": "Ücret",
+      "price_free": "{name}, KeepSharp'taki dört ücretsiz oyundan biri. Diğer oyunlar KeepSharp Full ile gelir.",
+      "price_full": "{name}, diğer bütün oyunlarla birlikte KeepSharp Full ile gelir. Dört oyun ücretsiz oynanır: {free}.",
+      "more_title": "Diğer {cat} oyunları",
+      "all_games": "{n} oyunun hepsini gör"
+    }
+  },
+  "_note": "One page per game, in English and Turkish. name and summary come from the app (GameKind.swift, Localizable.xcstrings); how is the app's in-game rules, with the level-specific numbers written out; tip is site copy. No health or cognitive claims (scripts/check-copy.sh).",
+  "Card Match": {
+    "slug": "card-match",
+    "en": {
+      "summary": "Flip cards and find the pairs.",
+      "how": ["All the cards start face down. Turn over two at a time. When they match, they stay face up.", "Find every pair, at your own pace. Higher levels have more cards."],
+      "tip": "Turn over cards from one corner and work across the board, so you always know which spots you have already seen."
+    },
+    "tr": {
+      "summary": "Kartları çevir ve çiftleri bul.",
+      "how": ["Bütün kartlar başta kapalıdır. Her seferinde ikisini çevir. Eşleşirlerse açık kalırlar.", "Kendi hızında bütün çiftleri bul. Üst seviyelerde kart sayısı artar."],
+      "tip": "Kartları bir köşeden başlayıp sırayla çevir. Böylece hangi yerlere baktığını hep bilirsin."
+    }
+  },
+  "Sequence Recall": {
+    "slug": "sequence-recall",
+    "en": {
+      "summary": "Watch the order, then repeat it.",
+      "how": ["Some tiles light up, one after another. Watch the order.", "Then tap the same tiles in the same order. The order gets longer as you move up a level."],
+      "tip": "Say the order quietly to yourself as the tiles light up, like a short tune."
+    },
+    "tr": {
+      "summary": "Sırayı izle, sonra tekrarla.",
+      "how": ["Bazı kareler birbiri ardına yanar. Sırayı izle.", "Sonra aynı karelere aynı sırayla dokun. Seviye yükseldikçe sıra uzar."],
+      "tip": "Kareler yanarken sırayı içinden, kısa bir melodi gibi tekrarla."
+    }
+  },
+  "Word Recall": {
+    "slug": "word-recall",
+    "en": {
+      "summary": "Remember a short list of words.",
+      "how": ["You'll see a short list of words. Look for as long as you like, then tap I'm Ready.", "Then pick the words you saw from a longer list."],
+      "tip": "Link the words in a small, silly picture: a cat wearing a hat on a bus is easier to keep than three separate words."
+    },
+    "tr": {
+      "summary": "Kısa bir kelime listesini hatırla.",
+      "how": ["Kısa bir kelime listesi göreceksin. İstediğin kadar bak, sonra Hazırım'a dokun.", "Ardından daha uzun bir listeden gördüğün kelimeleri seç."],
+      "tip": "Kelimeleri küçük, komik bir sahnede birleştir: otobüste şapka takan bir kedi, üç ayrı kelimeden daha kolay akılda kalır."
+    }
+  },
+  "What's Missing?": {
+    "slug": "whats-missing",
+    "en": {
+      "summary": "Spot which object went away.",
+      "how": ["Look at the objects for as long as you like. When you're ready, one of them goes away.", "Then pick the one that's missing."],
+      "tip": "Name each object in your head before you tap Ready. A name is easier to miss than a picture."
+    },
+    "tr": {
+      "summary": "Hangi nesnenin kaybolduğunu bul.",
+      "how": ["Nesnelere istediğin kadar bak. Hazır olduğunda biri kaybolur.", "Sonra eksik olanı seç."],
+      "tip": "Hazırım demeden önce her nesnenin adını içinden söyle. Eksik olan isim, eksik olan resimden daha kolay fark edilir."
+    }
+  },
+  "Look Back": {
+    "slug": "look-back",
+    "en": {
+      "summary": "Is it the same as before?",
+      "how": ["Pictures appear one at a time. For each one, say whether it's the same as the picture just before it.", "On higher levels you compare with the picture two or more steps back, so you keep the last few in mind as you go."],
+      "tip": "Keep a short running list in your head and drop the oldest picture each time a new one appears."
+    },
+    "tr": {
+      "summary": "Bir öncekiyle aynı mı?",
+      "how": ["Resimler tek tek çıkar. Her biri için hemen önceki resimle aynı olup olmadığını söyle.", "Üst seviyelerde iki ya da daha fazla adım önceki resimle karşılaştırırsın, bu yüzden son birkaç resmi aklında tutarsın."],
+      "tip": "Aklında kısa bir liste tut ve her yeni resimde en eskisini bırak."
+    }
+  },
+  "Grid Memory": {
+    "slug": "grid-memory",
+    "en": {
+      "summary": "Remember which squares lit up.",
+      "how": ["Some squares light up. Look for as long as you like, then tap I'm Ready.", "Tap the squares that were lit, in any order. After 3 wrong taps the board ends."],
+      "tip": "Look for a shape in the lit squares, like a letter or a line. One shape is easier to keep than many squares."
+    },
+    "tr": {
+      "summary": "Hangi karelerin yandığını hatırla.",
+      "how": ["Bazı kareler yanar. İstediğin kadar bak, sonra Hazırım'a dokun.", "Yanan karelere istediğin sırayla dokun. 3 yanlış dokunuştan sonra tahta biter."],
+      "tip": "Yanan karelerde bir şekil ara, bir harf ya da bir çizgi gibi. Tek bir şekil, birçok kareden daha kolay akılda kalır."
+    }
+  },
+  "Pairs to Remember": {
+    "slug": "pairs-to-remember",
+    "en": {
+      "summary": "Remember which things go together.",
+      "how": ["You'll see a few pairs of things. Look for as long as you like.", "Then, for each thing on the left, pick the one it was paired with."],
+      "tip": "A story can help: a key in a fish's mouth sticks better than a key next to a fish."
+    },
+    "tr": {
+      "summary": "Hangi şeylerin birlikte olduğunu hatırla.",
+      "how": ["Birkaç çift şey göreceksin. İstediğin kadar bak.", "Sonra soldaki her şey için onunla eşleşeni seç."],
+      "tip": "Küçük bir hikâye işe yarar: balığın ağzında bir anahtar, balığın yanındaki anahtardan daha iyi akılda kalır."
+    }
+  },
+  "Where Was It?": {
+    "slug": "where-was-it",
+    "en": {
+      "summary": "Remember where each thing was.",
+      "how": ["Some things sit on a grid. Look for as long as you like.", "Then they're hidden, and you tap where each one was."],
+      "tip": "Use the edges and corners as landmarks: top row, next to the corner, middle of the bottom row."
+    },
+    "tr": {
+      "summary": "Her şeyin nerede olduğunu hatırla.",
+      "how": ["Bir ızgarada bazı şeyler durur. İstediğin kadar bak.", "Sonra gizlenirler ve her birinin nerede olduğuna dokunursun."],
+      "tip": "Kenarları ve köşeleri işaret olarak kullan: üst sıra, köşenin yanı, alt sıranın ortası gibi."
+    }
+  },
+  "Spot & Tap": {
+    "slug": "spot-and-tap",
+    "en": {
+      "summary": "Find the target and tap it.",
+      "how": ["A shape is named at the top of the screen. Find it on the board of other shapes and tap it. A round has ten boards.", "On higher levels the board is bigger, and more of the shapes look like the one you want."],
+      "tip": "Sweep the board row by row instead of jumping around. You'll pass over fewer shapes twice."
+    },
+    "tr": {
+      "summary": "Hedefi bul ve ona dokun.",
+      "how": ["Ekranın üstünde bir şekil yazar. Tahtadaki diğer şekillerin arasında onu bul ve ona dokun. Bir turda on tahta var.", "Üst seviyelerde tahta büyür ve aradığın şekle benzeyen şekiller artar."],
+      "tip": "Tahtada rastgele gezinmek yerine sıra sıra tara. Aynı şekle iki kez bakmazsın."
+    }
+  },
+  "Number Trail": {
+    "slug": "number-trail",
+    "en": {
+      "summary": "Tap the numbers in order.",
+      "how": ["Tap the numbers in order, starting with 1. Take your time.", "On the top level you switch between numbers and letters in turn: 1, A, 2, B, 3, C and so on."],
+      "tip": "Before you tap a number, look ahead for the next one. The trail moves faster when you already know where it goes."
+    },
+    "tr": {
+      "summary": "Sayılara sırayla dokun.",
+      "how": ["1'den başlayarak sayılara sırayla dokun. Acele etme.", "En üst seviyede sırayla bir sayıya, bir harfe dokunursun: 1, A, 2, B, 3, C ve devamı."],
+      "tip": "Bir sayıya dokunmadan önce gözünle sıradakini ara. Yolun nereye gittiğini bildiğinde iz daha akıcı ilerler."
+    }
+  },
+  "Color Words": {
+    "slug": "color-words",
+    "en": {
+      "summary": "Pick the color of the ink.",
+      "how": ["A color name is written in colored ink. Tap the color of the ink, not the word.", "For example, if \"Blue\" is written in red, tap Red. A wrong answer takes away half a point."],
+      "tip": "Look at the edge of the letters rather than reading the word. The color is easier to catch when you don't read."
+    },
+    "tr": {
+      "summary": "Mürekkebin rengini seç.",
+      "how": ["Bir renk adı renkli mürekkeple yazılıyor. Kelimeye değil, mürekkebin rengine dokun.", "Örneğin \"Mavi\" kırmızıyla yazılmışsa Kırmızı'ya dokun. Yanlış cevap yarım puan götürür."],
+      "tip": "Kelimeyi okumak yerine harflerin kenarına bak. Okumadığında rengi yakalamak daha kolaydır."
+    }
+  },
+  "Arrows": {
+    "slug": "arrows",
+    "en": {
+      "summary": "Which way does the middle arrow point?",
+      "how": ["You'll see a row of arrows. Tap the way the arrow in the middle points.", "The arrows around it may point another way, so look only at the middle one. A wrong answer takes away half a point."],
+      "tip": "Rest your eyes on the middle of the screen before each row appears, so the middle arrow is the first thing you see."
+    },
+    "tr": {
+      "summary": "Ortadaki ok hangi yönü gösteriyor?",
+      "how": ["Bir sıra ok göreceksin. Ortadaki okun gösterdiği yöne dokun.", "Etrafındaki oklar başka yönü gösterebilir, bu yüzden yalnızca ortadakine bak. Yanlış cevap yarım puan götürür."],
+      "tip": "Her sıra çıkmadan önce gözünü ekranın ortasında tut. Böylece ilk gördüğün şey ortadaki ok olur."
+    }
+  },
+  "Which Has More?": {
+    "slug": "which-has-more",
+    "en": {
+      "summary": "Tap the box with more dots.",
+      "how": ["Two boxes of dots. Tap the box with more dots.", "There's no need to count: go with what you see. A wrong answer takes away a point."],
+      "tip": "Trust your first look. Counting takes longer and is rarely more right when the boxes are close."
+    },
+    "tr": {
+      "summary": "Daha çok nokta olan kutuya dokun.",
+      "how": ["İki kutu nokta. Daha çok nokta olan kutuya dokun.", "Saymana gerek yok, gördüğüne güven. Yanlış cevap bir puan götürür."],
+      "tip": "İlk bakışına güven. Kutular birbirine yakınken saymak daha uzun sürer ve nadiren daha doğru çıkar."
+    }
+  },
+  "Rule Switch": {
+    "slug": "rule-switch",
+    "en": {
+      "summary": "Answer the question that's asked.",
+      "how": ["A number appears with a question. On a blue card, say whether it's odd or even. On an orange card, say whether it's lower or higher than 5.", "The card changes now and then, so read the question each time. A wrong answer takes away a point."],
+      "tip": "Check the card's color first and the number second. Most slips come from answering the last question again."
+    },
+    "tr": {
+      "summary": "Sorulan soruyu cevapla.",
+      "how": ["Bir soruyla birlikte bir sayı çıkar. Mavi kartta sayının tek mi çift mi olduğunu söyle. Turuncu kartta 5'ten küçük mü büyük mü olduğunu söyle.", "Kart arada bir değişir, bu yüzden soruyu her seferinde oku. Yanlış cevap bir puan götürür."],
+      "tip": "Önce kartın rengine, sonra sayıya bak. Hataların çoğu bir önceki soruyu yeniden cevaplamaktan gelir."
+    }
+  },
+  "Spot the Difference": {
+    "slug": "spot-the-difference",
+    "en": {
+      "summary": "Find what changed between two boards.",
+      "how": ["The two boards are the same except for one square, or a few on higher levels. Tap each one on the second board.", "Take your time. After three taps on squares that match, the board ends."],
+      "tip": "Compare the boards one row at a time rather than the whole picture at once."
+    },
+    "tr": {
+      "summary": "İki tahta arasında neyin değiştiğini bul.",
+      "how": ["İki tahta bir kare dışında aynı, üst seviyelerde birkaç kare farklı. Her birine ikinci tahtada dokun.", "Acele etme. Aynı olan karelere üç kez dokununca tahta biter."],
+      "tip": "Tahtaları bütün olarak değil, sıra sıra karşılaştır."
+    }
+  },
+  "Make the Total": {
+    "slug": "make-the-total",
+    "en": {
+      "summary": "Pick cards that add up.",
+      "how": ["Tap number cards that add up to the target, then tap Check.", "On lower levels two cards are enough. Higher up you'll need about three."],
+      "tip": "Start with the biggest card that fits, then look for what's left over."
+    },
+    "tr": {
+      "summary": "Toplamı tutan kartları seç.",
+      "how": ["Hedef sayıyı tutan kartlara dokun, sonra Kontrol Et'e dokun.", "Alt seviyelerde iki kart yeterli. Yukarıda yaklaşık üç kart gerekir."],
+      "tip": "Önce hedefe sığan en büyük kartı seç, sonra geriye kalanı ara."
+    }
+  },
+  "Change Counter": {
+    "slug": "change-counter",
+    "en": {
+      "summary": "Pick the right change.",
+      "how": ["You buy something and pay with a bill. Pick how much change you get back.", "Take your time, there's no rush."],
+      "tip": "Count up from the price to the bill, the way a shopkeeper does, instead of taking one away from the other."
+    },
+    "tr": {
+      "summary": "Doğru para üstünü seç.",
+      "how": ["Bir şey alıyorsun ve bir banknotla ödüyorsun. Ne kadar para üstü alacağını seç.", "Acele etme, vaktin var."],
+      "tip": "Çıkarma yapmak yerine, esnafın yaptığı gibi fiyattan banknota doğru say."
+    }
+  },
+  "What Comes Next?": {
+    "slug": "what-comes-next",
+    "en": {
+      "summary": "Find the next number.",
+      "how": ["Each row of numbers follows a rule, like adding the same amount each time.", "Find the rule and pick the number that comes next."],
+      "tip": "Write the gaps between the numbers in your head. The rule usually shows up in the gaps, not in the numbers."
+    },
+    "tr": {
+      "summary": "Sıradaki sayıyı bul.",
+      "how": ["Her sayı dizisi bir kurala uyar, örneğin her seferinde aynı sayıyı eklemek.", "Kuralı bul ve sıradaki sayıyı seç."],
+      "tip": "Sayıların arasındaki farklara bak. Kural genelde sayılarda değil, aradaki farklarda görünür."
+    }
+  },
+  "Clock Time": {
+    "slug": "clock-time",
+    "en": {
+      "summary": "Read the clock.",
+      "how": ["Look at the clock and pick the time it shows. The short hand shows the hour, the long hand the minutes.", "On higher levels, work out what time it will be a little later and pick that time."],
+      "tip": "Read the hour hand first. Then count the minutes in fives from the 12."
+    },
+    "tr": {
+      "summary": "Saati oku.",
+      "how": ["Saate bak ve gösterdiği saati seç. Kısa ibre saati, uzun ibre dakikayı gösterir.", "Üst seviyelerde biraz sonra saatin kaç olacağını hesapla ve o saati seç."],
+      "tip": "Önce kısa ibreyi oku. Sonra dakikaları 12'den başlayıp beşer beşer say."
+    }
+  },
+  "Balance Scales": {
+    "slug": "balance-scales",
+    "en": {
+      "summary": "Work out what balances the scale.",
+      "how": ["Each scale balances: both sides weigh the same, and the same shapes always weigh the same.", "Use them to work out how many shapes make the last scale balance."],
+      "tip": "Swap one shape for what it equals, step by step, until only one kind of shape is left."
+    },
+    "tr": {
+      "summary": "Teraziyi neyin dengelediğini bul.",
+      "how": ["Her terazi dengede: iki taraf aynı ağırlıkta ve aynı şekiller hep aynı ağırlıkta.", "Bunlardan yola çıkarak son teraziyi kaç şeklin dengelediğini bul."],
+      "tip": "Bir şekli, ona eşit olanla adım adım değiştir. Sonunda tek tür şekil kalır."
+    }
+  },
+  "Word Groups": {
+    "slug": "word-groups",
+    "en": {
+      "summary": "Find the words that belong.",
+      "how": ["A group is named at the top, like Fruit. Tap every word that belongs to it, then tap Done.", "A wrong pick takes two points away, so only pick the words you're sure of."],
+      "tip": "Go through the words once and tap only the sure ones. Then look again at the ones you skipped."
+    },
+    "tr": {
+      "summary": "Gruba ait kelimeleri bul.",
+      "how": ["Üstte bir grup adı yazar, örneğin Meyve. O gruba ait her kelimeye dokun, sonra Bitti'ye dokun.", "Yanlış seçim iki puan götürür, bu yüzden yalnızca emin olduğun kelimeleri seç."],
+      "tip": "Kelimelerin üzerinden bir kez geç ve yalnızca emin olduklarına dokun. Sonra atladıklarına bir daha bak."
+    }
+  },
+  "Mixed-Up Words": {
+    "slug": "mixed-up-words",
+    "en": {
+      "summary": "Put the letters back in order.",
+      "how": ["The letters of a word are mixed up. Tap them in the right order to spell the word.", "The group it belongs to is a clue. You get two tries for each word."],
+      "tip": "Read the group first, then think of words in that group with the same number of letters."
+    },
+    "tr": {
+      "summary": "Harfleri yeniden sıraya diz.",
+      "how": ["Bir kelimenin harfleri karışmış. Kelimeyi yazmak için harflere doğru sırayla dokun.", "Ait olduğu grup bir ipucu. Her kelime için iki hakkın var."],
+      "tip": "Önce grubu oku, sonra o gruptan aynı sayıda harfi olan kelimeleri düşün."
+    }
+  },
+  "Missing Letter": {
+    "slug": "missing-letter",
+    "en": {
+      "summary": "Fill the gap in the word.",
+      "how": ["Each word has a letter missing. The group it belongs to is a clue. Pick the letter that fills the gap.", "On higher levels two letters are missing, and you pick them in order."],
+      "tip": "Say the word out loud with a hum where the gap is. The missing sound often comes to you before the letter does."
+    },
+    "tr": {
+      "summary": "Kelimedeki boşluğu doldur.",
+      "how": ["Her kelimede bir harf eksik. Ait olduğu grup bir ipucu. Boşluğu dolduran harfi seç.", "Üst seviyelerde iki harf eksik olur ve onları sırasıyla seçersin."],
+      "tip": "Kelimeyi boşluğun yerinde bir \"mmm\" ile sesli söyle. Eksik ses çoğu zaman harften önce aklına gelir."
+    }
+  },
+  "Word Search": {
+    "slug": "word-search",
+    "en": {
+      "summary": "Find the hidden words.",
+      "how": ["A few words are hidden in the letters, reading across or down.", "To mark one, tap its first letter, then its last letter."],
+      "tip": "Look for the rarer letters in a word, like K or Z, instead of the first letter. They stand out in the grid."
+    },
+    "tr": {
+      "summary": "Saklı kelimeleri bul.",
+      "how": ["Harflerin arasında yatay ya da dikey birkaç kelime saklı.", "Birini işaretlemek için önce ilk harfine, sonra son harfine dokun."],
+      "tip": "İlk harf yerine kelimedeki daha az görülen harfleri ara, Ğ ya da Ş gibi. Bunlar tabloda göze çarpar."
+    }
+  },
+  "Sort It Out": {
+    "slug": "sort-it-out",
+    "en": {
+      "summary": "Put each word in its group.",
+      "how": ["Words appear one at a time.", "Tap the group each word belongs to. The groups are named at the start, like Animals and Food."],
+      "tip": "Keep the group names in mind before you start, so each word has somewhere to go."
+    },
+    "tr": {
+      "summary": "Her kelimeyi grubuna yerleştir.",
+      "how": ["Kelimeler tek tek çıkar.", "Her kelimenin ait olduğu gruba dokun. Gruplar başta söylenir, örneğin Hayvanlar ve Yiyecekler."],
+      "tip": "Başlamadan önce grup adlarını aklında tut. Her kelimenin gideceği bir yer olsun."
+    }
+  },
+  "Slide Tiles": {
+    "slug": "slide-tiles",
+    "en": {
+      "summary": "Slide the tiles into order.",
+      "how": ["Tap a tile next to the empty space to slide it there.", "Put the tiles in order: 1, 2, 3 on the top row, then 4, 5, 6, then 7 and 8."],
+      "tip": "Finish the top row first and leave it alone. Then solve the rest without breaking it."
+    },
+    "tr": {
+      "summary": "Karoları sıraya diz.",
+      "how": ["Boş yerin yanındaki bir karoya dokunarak onu oraya kaydır.", "Karoları sıraya diz: üst sırada 1, 2, 3, sonra 4, 5, 6, sonra 7 ve 8."],
+      "tip": "Önce üst sırayı bitir ve ona dokunma. Sonra kalanını üst sırayı bozmadan çöz."
+    }
+  },
+  "Light Switch": {
+    "slug": "light-switch",
+    "en": {
+      "summary": "Turn all the lights on.",
+      "how": ["Tapping a light switches it, and also the lights right above, below and beside it.", "Turn every light on. Each board shows how few taps it can be solved in."],
+      "tip": "Tapping the same light twice puts everything back, so you never need to tap one light more than once."
+    },
+    "tr": {
+      "summary": "Bütün ışıkları yak.",
+      "how": ["Bir ışığa dokunmak onu ve hemen üstündeki, altındaki ve yanlarındaki ışıkları değiştirir.", "Bütün ışıkları yak. Her tahta kaç dokunuşta çözülebileceğini gösterir."],
+      "tip": "Aynı ışığa iki kez dokunmak her şeyi eski hâline getirir. Yani hiçbir ışığa birden fazla dokunman gerekmez."
+    }
+  },
+  "Turned Shapes": {
+    "slug": "turned-shapes",
+    "en": {
+      "summary": "Find the shape that was turned.",
+      "how": ["You'll see a shape. Pick the choice that is the same shape turned round, like a card turned on a table.", "A shape flipped over, as in a mirror, doesn't count."],
+      "tip": "Pick one corner or bump of the shape and follow it as you turn the shape in your head."
+    },
+    "tr": {
+      "summary": "Döndürülen şekli bul.",
+      "how": ["Bir şekil göreceksin. Aynı şeklin sadece döndürülmüş hâlini seç, masada çevrilen bir kart gibi.", "Ters çevrilmiş, aynadaki gibi bir şekil sayılmaz."],
+      "tip": "Şeklin bir köşesini ya da çıkıntısını seç ve şekli aklında döndürürken onu takip et."
+    }
+  },
+  "Tower Move": {
+    "slug": "tower-move",
+    "en": {
+      "summary": "Move the stack to the last post.",
+      "how": ["Move the whole stack from post 1 to post 3. Tap a post to pick up its top disk, then tap another post to put it there.", "A bigger disk can never go on a smaller one. Each level shows the fewest moves it can be done in."],
+      "tip": "Think about the biggest disk first: everything above it has to be out of the way, on the middle post, before it can move."
+    },
+    "tr": {
+      "summary": "Yığını son direğe taşı.",
+      "how": ["Bütün yığını 1. direkten 3. direğe taşı. En üstteki diski almak için bir direğe, bırakmak için başka bir direğe dokun.", "Büyük disk hiçbir zaman küçük diskin üstüne konamaz. Her seviye en az kaç hamlede bitebileceğini gösterir."],
+      "tip": "Önce en büyük diski düşün: o taşınmadan önce üstündeki her şeyin ortadaki direkte olması gerekir."
+    }
+  },
+  "Copy the Pattern": {
+    "slug": "copy-the-pattern",
+    "en": {
+      "summary": "Build the same pattern.",
+      "how": ["A pattern stays on screen. Build the same pattern on the empty board below it: tap a square to fill it, tap again to clear it. Then tap Check.", "Higher levels add a second color, and then ask you to build the pattern turned a quarter turn to the right."],
+      "tip": "For the turned patterns, the top row of the original becomes the right-hand column of your copy."
+    },
+    "tr": {
+      "summary": "Aynı deseni kur.",
+      "how": ["Bir desen ekranda kalır. Aynısını altındaki boş tahtada kur: bir kareyi doldurmak için dokun, boşaltmak için tekrar dokun. Sonra Kontrol Et'e dokun.", "Üst seviyelerde ikinci bir renk eklenir, sonra deseni sağa çeyrek tur döndürülmüş olarak kurman istenir."],
+      "tip": "Döndürülmüş desenlerde, örnekteki üst sıra senin kopyanda sağdaki sütun olur."
+    }
+  }
+}
