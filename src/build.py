@@ -57,12 +57,12 @@ CATEGORIES = [
 ]
 
 APP = json.loads((SRC / "i18n" / "app.json").read_text())
-# One page per game, for the languages listed here (games.json holds their text).
+# One page per game in every language (games.json holds their text).
 GAMES = json.loads((SRC / "i18n" / "games.json").read_text())
 GAME_UI = GAMES.pop("_ui")
 GAMES.pop("_note")
-GAME_LANGS = ["en", "tr"]
 ALL_LANGS = [c for c, _ in LANGS]
+GAME_LANGS = ALL_LANGS
 SITE_TEXT = {code: json.loads((SRC / "i18n" / "site" / f"{code}.json").read_text()) for code, _ in LANGS}
 
 e = html.escape
@@ -516,7 +516,7 @@ def game_page(t, name):
     summary = g["summary"]
 
     def fill(text, **kw):
-        values = {"name": title_name, "cat": t.app(cat), "n": n, "summary": summary.rstrip("."),
+        values = {"name": title_name, "cat": t.app(cat), "n": n, "summary": summary.rstrip(".。।"),
                   "timed": t.app("Timed mode"), "settings": t.app("Settings"),
                   "free": ", ".join(t.app(f) for f in FREE_GAMES)}
         values.update(kw)
@@ -524,7 +524,8 @@ def game_page(t, name):
             text = text.replace("{" + k + "}", str(v))
         return text
 
-    title = fill(ui["title"])
+    # "What's Missing?: Find…" reads badly; a name that ends in a question mark needs no colon.
+    title = fill(ui["title"]).replace("?: ", "? ").replace("？: ", "？").replace("؟: ", "؟ ")
     description = fill(ui["meta"], summary=summary, how=g["how"][0])
     page_url = f"{SITE}{url(t.lang, page)}"
     data = {
@@ -543,7 +544,7 @@ def game_page(t, name):
     }
     ld = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     steps = "".join(f"<li>{e(step)}</li>" for step in g["how"])
-    price = fill(ui["price_free"] if name in FREE_GAMES else ui["price_full"]).replace("?.", "?")
+    price = fill(ui["price_free"] if name in FREE_GAMES else ui["price_full"]).replace("?.", "?").replace("?。", "?").replace("？。", "？").replace("؟.", "؟")
     more = "".join(
         f'<li><a href="{url(t.lang, game_page_path(o))}">{e(t.app(o))}</a></li>'
         for o in t.games(siblings) if o != name
@@ -615,7 +616,7 @@ def main():
           '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
     write(ROOT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-    print(f"Built {len(LANGS)} languages × 3 pages, {len(GAMES)} game pages in {', '.join(GAME_LANGS)}, "
+    print(f"Built {len(LANGS)} languages × 3 pages, {len(GAMES)} game pages in {len(GAME_LANGS)} languages, "
           f"{len(urls)} URLs in the sitemap")
 
 
