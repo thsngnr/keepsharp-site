@@ -142,7 +142,26 @@ if(a){try{localStorage.setItem('ks-lang',a.getAttribute('data-lang'))}catch(e){}
 </script>"""
 
 
-def head(t, page, title, description, noindex=False):
+def structured_data(t, description):
+    """schema.org data for the home page, so search engines know this is an iOS game app."""
+    home_url = f"{SITE}{url(t.lang, '')}"
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "KeepSharp",
+             "inLanguage": [c for c, _ in LANGS]},
+            {"@type": "MobileApplication", "@id": f"{home_url}#app", "name": "KeepSharp", "url": home_url,
+             "description": description, "operatingSystem": "iOS, iPadOS",
+             "applicationCategory": "GameApplication", "applicationSubCategory": "Puzzle",
+             "inLanguage": t.lang, "image": f"{SITE}/assets/icon-512.png",
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+        ],
+    }
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'\n<script type="application/ld+json">{text}</script>'
+
+
+def head(t, page, title, description, noindex=False, extra=""):
     alts = "\n".join(
         f'<link rel="alternate" hreflang="{c}" href="{SITE}{url(c, page)}">' for c, _ in LANGS
     ) + f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{url("en", page)}">'
@@ -174,7 +193,7 @@ def head(t, page, title, description, noindex=False):
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">{extra}
 </head>"""
 
 
@@ -309,8 +328,9 @@ def home(t):
         f'<li class="feat">{icon(i)}<h3>{e(h)}</h3><p>{e(b)}</p></li>' for i, h, b in features
     )
     free = "".join(f"<li>{icon('check')}{e(t.app(g))}</li>" for g in FREE_GAMES)
-    title = f"KeepSharp: {t.app('A few minutes of fun mind exercise, every day.')}"
-    return f"""{head(t, '', title, t('hero_sub', n=n))}
+    # seo_title (optional, per language) names what the app is, for search results.
+    title = t.s.get("seo_title") or f"KeepSharp: {t.app('A few minutes of fun mind exercise, every day.')}"
+    return f"""{head(t, '', title, t('hero_sub', n=n), extra=structured_data(t, t('hero_sub', n=n)))}
 <body>
 {header(t, '')}
 <main id="main">
