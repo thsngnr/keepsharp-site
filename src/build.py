@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://keepsharp.app"
 EMAIL = "support@keepsharp.app"
-CSS_VERSION = "4"
+CSS_VERSION = "5"
 
 # Same order and names as the app's language picker.
 LANGS = [
@@ -32,6 +32,18 @@ RTL = {"ar", "he"}
 NO_LETTER_GAMES = {"zh-Hans", "zh-Hant", "ja", "ko", "th", "hi", "ar", "he", "vi"}
 LETTER_GAMES = {"Mixed-Up Words", "Missing Letter", "Word Search"}
 FREE_GAMES = ["Card Match", "Word Recall", "Number Trail", "What's Missing?"]
+# The paywall's own renewal terms, so the site says exactly what the app says.
+RENEWAL = ("The yearly plan renews automatically at the same price unless you cancel at least 24 hours before "
+           "the end of the year. Payment is charged to your Apple Account. You can cancel any time in "
+           "Settings > Apple Account > Subscriptions.")
+# og:locale wants language_TERRITORY. Same regions as the app's store screenshots.
+OG_LOCALES = {
+    "en": "en_US", "zh-Hans": "zh_CN", "zh-Hant": "zh_TW", "es": "es_ES", "pt-BR": "pt_BR", "ja": "ja_JP",
+    "de": "de_DE", "fr": "fr_FR", "ru": "ru_RU", "ko": "ko_KR", "it": "it_IT", "tr": "tr_TR", "ar": "ar_SA",
+    "hi": "hi_IN", "id": "id_ID", "vi": "vi_VN", "th": "th_TH", "nl": "nl_NL", "pl": "pl_PL", "sv": "sv_SE",
+    "uk": "uk_UA", "he": "he_IL", "ms": "ms_MY", "cs": "cs_CZ", "ro": "ro_RO", "el": "el_GR", "hu": "hu_HU",
+    "da": "da_DK", "fi": "fi_FI", "nb": "nb_NO",
+}
 
 # Category key in app.json, accent, games (catalog order, as in GameKind.swift).
 CATEGORIES = [
@@ -130,11 +142,12 @@ if(a){try{localStorage.setItem('ks-lang',a.getAttribute('data-lang'))}catch(e){}
 </script>"""
 
 
-def head(t, page, title, description):
+def head(t, page, title, description, noindex=False):
     alts = "\n".join(
         f'<link rel="alternate" hreflang="{c}" href="{SITE}{url(c, page)}">' for c, _ in LANGS
     ) + f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{url("en", page)}">'
     redirect = LANG_REDIRECT if t.lang == "en" else ""
+    robots = '\n<meta name="robots" content="noindex">' if noindex else ""
     return f"""<!DOCTYPE html>
 <html lang="{t.lang}" dir="{'rtl' if t.lang in RTL else 'ltr'}">
 <head>
@@ -142,7 +155,7 @@ def head(t, page, title, description):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
-<link rel="canonical" href="{SITE}{url(t.lang, page)}">
+<link rel="canonical" href="{SITE}{url(t.lang, page)}">{robots}
 {alts}
 {redirect}
 <meta name="theme-color" content="#fff8ec" media="(prefers-color-scheme: light)">
@@ -156,7 +169,7 @@ def head(t, page, title, description):
 <meta property="og:image" content="{SITE}/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="{t.lang.replace('-', '_')}">
+<meta property="og:locale" content="{OG_LOCALES[t.lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
@@ -366,6 +379,7 @@ def home(t):
           <li>{icon('check')}{e(t.app('Pay one time. Yours to keep.'))}</li>
           <li>{icon('check')}{e(t.app('Renews each year. Cancel any time.'))}</li>
         </ul>
+        <p class="fine">{e(t.app(RENEWAL))}</p>
       </div>
     </div>
   </section>
@@ -391,7 +405,7 @@ def privacy(t):
 {header(t, 'privacy')}
 <main id="main" class="doc">
   <div class="wrap narrow">
-    <p class="eyebrow">KeepSharp: Memory Brain Games</p>
+    <p class="eyebrow">KeepSharp</p>
     <h1>{e(t.app('Privacy Policy'))}</h1>
     <p class="callout">{icon('check')}<strong>{e(t.app('KeepSharp does not collect personal data.'))}</strong></p>
     {body}
@@ -409,6 +423,8 @@ def support(t):
     items = ""
     for q, a in faq:
         extra = f' <a href="{url(t.lang, "privacy")}">{e(t.app("Privacy Policy"))}</a>' if q == "q_data" else ""
+        if q == "q_cancel":
+            extra = f"</p><p>{e(t.app(RENEWAL))}"
         items += f'<details class="qa"><summary>{e(t(q))}{icon("chev")}</summary><p>{e(t(a))}{extra}</p></details>'
     title = f"{t('support_title')} · KeepSharp"
     return f"""{head(t, 'support', title, t('support_intro'))}
@@ -426,7 +442,7 @@ def support(t):
 
 
 def not_found(t):
-    return f"""{head(t, '', 'KeepSharp', t('nf_title'))}
+    return f"""{head(t, '', 'KeepSharp', t('nf_title'), noindex=True)}
 <body>
 {header(t, '')}
 <main id="main" class="doc">
