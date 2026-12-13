@@ -1,0 +1,58 @@
+# Uploads keepsharp.app to Cloudflare Pages (project "keepsharp") on every push to main.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit)
+# and CLOUDFLARE_ACCOUNT_ID. Runs on Ubuntu only.
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy check
+        run: bash scripts/check-copy.sh
+
+      - name: Stop if the phone screenshots are missing
+        # The live site shows assets/screens/<lang>/*.webp. Deploying without them would drop the pictures.
+        run: |
+          if [ ! -f assets/screens/en/home.webp ]; then
+            echo "::error::assets/screens/en/home.webp is missing. Commit the assets/screens folder before deploying."
+            exit 1
+          fi
+
+      - name: Stop if the secrets are missing
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets."
+            exit 1
+          fi
+
+      - name: Collect the public files
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ \
+            --exclude .git --exclude .github --exclude _site --exclude src --exclude scripts \
+            --exclude README.md --exclude DESIGN.md --exclude .gitignore
+
+      - name: Upload to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=keepsharp --branch=main --commit-dirty=true
