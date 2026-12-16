@@ -16,7 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://keepsharp.app"
 EMAIL = "support@keepsharp.app"
-CSS_VERSION = "7"
+# The live App Store page. apps.apple.com sends each visitor to their own country's store.
+APP_ID = "6843934398"
+APP_STORE = f"https://apps.apple.com/app/id{APP_ID}"
+CSS_VERSION = "8"
 
 # Same order and names as the app's language picker.
 LANGS = [
@@ -47,8 +50,8 @@ OG_LOCALES = {
 
 # Category key in app.json, accent, games (catalog order, as in GameKind.swift).
 CATEGORIES = [
-    ("Memory", "yellow", ["Card Match", "Sequence Recall", "Word Recall", "What's Missing?", "Look Back",
-                          "Grid Memory", "Pairs to Remember", "Where Was It?"]),
+    ("Recall", "yellow", ["Card Match", "Sequence Recall", "Word Recall", "What's Missing?", "Look Back",
+                          "Grid Recall", "Pairs to Remember", "Where Was It?"]),
     ("Focus", "coral", ["Spot & Tap", "Number Trail", "Color Words", "Arrows", "Which Has More?",
                         "Rule Switch", "Spot the Difference"]),
     ("Numbers", "sky", ["Make the Total", "Change Counter", "What Comes Next?", "Clock Time", "Balance Scales"]),
@@ -121,12 +124,17 @@ ICONS = {
     "access": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5l-3 6M12 15l3 6"/></svg>',
     "check": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     "mail": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>',
-    "apple_soon": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>',
+    "download": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v7.5M9 11.5l3 3 3-3"/></svg>',
 }
 
 
 def icon(name):
     return f'<span class="ico">{ICONS[name]}</span>'
+
+
+def store_button(t):
+    """Link to KeepSharp on the App Store (text button; no Apple logo, per Apple's badge rules)."""
+    return f'<a class="store-btn" href="{APP_STORE}">{icon("download")}<span>{e(t("get"))}</span></a>'
 
 
 # ---------- page parts ----------
@@ -165,6 +173,7 @@ def structured_data(t, description):
              "description": description, "operatingSystem": "iOS, iPadOS",
              "applicationCategory": "GameApplication", "applicationSubCategory": "Puzzle",
              "inLanguage": t.lang, "image": f"{SITE}/assets/icon-512.png",
+             "installUrl": APP_STORE, "downloadUrl": APP_STORE, "sameAs": APP_STORE,
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
         ],
     }
@@ -192,6 +201,7 @@ def head(t, page, title, description, noindex=False, extra="", langs=ALL_LANGS, 
 <meta name="theme-color" content="#fff8ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1b33" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
+<meta name="apple-itunes-app" content="app-id={APP_ID}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KeepSharp">
 <meta property="og:title" content="{e(title)}">
@@ -272,7 +282,7 @@ def footer(t, page, langs=ALL_LANGS):
 
 
 def board(t):
-    """The hero picture: a memory board drawn in CSS, echoing the app icon."""
+    """The hero picture: a game board drawn in CSS, echoing the app icon."""
     tiles = ["n", "n", "y", "n", "star", "n", "c", "n", "n"]
     cells = "".join(
         f'<span class="tile t-{k}">'
@@ -354,7 +364,7 @@ def home(t):
         <h1>{e(t.app('A few minutes of fun mind exercise, every day.'))}</h1>
         <p class="lead">{e(t('hero_sub', n=n))}</p>
         <div class="cta-row">
-          <p class="store-soon">{icon('apple_soon')}<span>{e(t('soon'))}</span></p>
+          {store_button(t)}
         </div>
         <ul class="trust">
           <li>{icon('check')}{e(t.app('No ads and no account, ever'))}</li>
@@ -588,7 +598,7 @@ def game_page(t, name):
     <p>{e(fill(ui['pace_body']))}</p>
     <h2>{e(ui['price_title'])}</h2>
     <p>{e(price)}</p>
-    <p class="store-row"><span class="store-soon">{icon('apple_soon')}<span>{e(t('soon'))}</span></span></p>
+    <p class="store-row">{store_button(t)}</p>
     <section class="more cat cat-{color}" aria-labelledby="more-h">
       <h2 id="more-h">{e(fill(ui['more_title']))}</h2>
       <ul>{more}</ul>
