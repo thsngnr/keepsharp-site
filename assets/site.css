@@ -94,8 +94,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero h1 { font-size: clamp(2.3rem, 4.6vw, 4rem); font-weight: 800; hyphens: auto; overflow-wrap: break-word; }
 .lead { font-size: clamp(1.25rem, 1.8vw, 1.45rem); color: var(--muted); margin-top: 22px; max-width: 34em; }
 .cta-row { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
-.store-soon { display: inline-flex; align-items: center; gap: 12px; min-height: 64px; padding-inline: 24px 28px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; font-size: 1.15rem; }
-@media (prefers-color-scheme: dark) { .store-soon { background: var(--yellow); color: #0e2442; } }
+.store-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 64px; padding-inline: 24px 28px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.store-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(2, 49, 99, .55); }
+.store-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+@media (prefers-color-scheme: dark) { .store-btn { background: var(--yellow); color: #0e2442; } .store-btn:focus-visible { outline-color: #fff; } }
+@media (prefers-reduced-motion: reduce) { .store-btn { transition: none; } .store-btn:hover { transform: none; } }
 .trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; color: var(--muted); font-size: 1.05rem; font-weight: 600; }
 .trust li { display: inline-flex; align-items: center; gap: 8px; }
 .trust .ico { color: #2e8b57; }
@@ -243,7 +246,7 @@ section { padding-block: clamp(56px, 8vw, 112px); }
   .cat { padding: 24px 20px; }
   .feat { padding: 24px 22px; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; }
   .feat > .ico { grid-row: span 2; margin-bottom: 0; width: 52px; height: 52px; }
-  .store-soon { width: 100%; justify-content: center; }
+  .store-btn { width: 100%; justify-content: center; }
   .nav a[href*="#games"] { display: none; }
   .lang-name { display: none; }
   .lang summary { padding-inline: 14px; }

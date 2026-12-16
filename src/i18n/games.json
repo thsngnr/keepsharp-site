@@ -1697,8 +1697,8 @@
       "tip": "Hold en kort liste i hodet, og stryk det eldste bildet hver gang et nytt dukker opp."
     }
   },
-  "Grid Memory": {
-    "slug": "grid-memory",
+  "Grid Recall": {
+    "slug": "grid-recall",
     "en": {
       "summary": "Remember which squares lit up.",
       "how": [

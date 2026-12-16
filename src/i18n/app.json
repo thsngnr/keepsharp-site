@@ -31,8 +31,8 @@
   "zh-Hans": "每天几分钟，有趣的动脑练习。",
   "zh-Hant": "每天幾分鐘，有趣的動腦練習。"
  },
- "Memory": {
-  "en": "Memory",
+ "Recall": {
+  "en": "Recall",
   "ar": "الذاكرة",
   "cs": "Paměť",
   "da": "Hukommelse",
@@ -1599,8 +1599,8 @@
   "zh-Hans": "往回看",
   "zh-Hant": "往回看"
  },
- "Grid Memory": {
-  "en": "Grid Memory",
+ "Grid Recall": {
+  "en": "Grid Recall",
   "ar": "ذاكرة المربعات",
   "cs": "Políčka v paměti",
   "da": "Felthukommelse",
